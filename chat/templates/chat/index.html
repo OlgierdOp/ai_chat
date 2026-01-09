@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Chat</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'chat/css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Chat</h1>
+            <div class="user-info">
+                <button id="clear-chat-btn">Clear Chat</button>
+                <span>{{ user.username }}</span>
+                <a href="{% url 'users:logout' %}">Logout</a>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="chat-section">
+                <div class="messages" id="messages">
+                    {% for message in active_conversation.messages.all %}
+                    <div class="message message-{{ message.role }}">
+                        <div class="message-content">{{ message.content }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="input-area">
+                    <div class="example-prompts">
+                        <strong>Przykłady:</strong>
+                        <ul>
+                            <li>Stwórz listę zakupy</li>
+                            <li>Dodaj do zakupów zadanie "mleko"</li>
+                            <li>Dodaj do zakupów: mleko, chleb, masło, jajka</li>
+                            <li>Oznacz "mleko" jako zrobione</li>
+                            <li>Usuń zadanie "mleko"</li>
+                            <li>Usuń zadania: mleko, chleb, masło</li>
+                            <li>Zmień nazwę listy "zakupy" na "shopping"</li>
+                            <li>Zmień zadanie "mleko" na "mleko migdałowe"</li>
+                            <li>Usuń listę zakupy</li>
+                        </ul>
+                    </div>
+                    <div class="input-controls">
+                        <button id="mic-btn" title="Record audio (max 30s)">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                                <line x1="12" y1="19" x2="12" y2="23"></line>
+                                <line x1="8" y1="23" x2="16" y2="23"></line>
+                            </svg>
+                        </button>
+                        <textarea id="message-input" placeholder="Type your message..."></textarea>
+                        <button id="send-btn">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="todos-section">
+                <h2>Todo Lists</h2>
+                <div id="todos-container">
+                    <div class="loading">Loading todos...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% csrf_token %}
+    <script>
+        const CONVERSATION_ID = {{ active_conversation.id }};
+    </script>
+    <script src="{% static 'chat/js/websocket.js' %}"></script>
+    <script src="{% static 'chat/js/todos.js' %}"></script>
+    <script src="{% static 'chat/js/recorder.js' %}"></script>
+</body>
+</html>
